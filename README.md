@@ -17,7 +17,7 @@ purchase removes it.
 
 ## Get it
 
-Coming soon to Google Play.
+Get LeaveLog on [Google Play](https://play.google.com/store/apps/details?id=io.github.retr0soft.leavelog).
 
 ## Report a problem
 
