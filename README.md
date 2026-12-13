@@ -34,3 +34,8 @@ and you are asked for your consent first where the law requires it. Read the ful
 
 LeaveLog is an independent personal record, not an official HR document, and is not affiliated with any
 employer.
+
+
+## Guides
+
+- [How to track your TOIL yourself (UK)](https://retr0soft.github.io/leavelog/track-your-toil)
