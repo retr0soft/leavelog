@@ -185,15 +185,15 @@
   }
   table{width:100%; border-collapse:collapse; table-layout:fixed; font-size:.96rem}
   caption{text-align:left; padding:1.15rem 1.4rem .4rem; font-weight:700; color:var(--ink-2)}
-  th,td{padding:.95rem 1.15rem; text-align:left; vertical-align:top; overflow-wrap:break-word}
+  th,td{padding:.95rem 1.15rem; text-align:left; vertical-align:top; overflow-wrap:normal; word-break:normal; hyphens:none}
   thead th{font-size:1.02rem; letter-spacing:-.01em; border-bottom:2px solid var(--line)}
   thead th .sub{display:block; font-size:.8rem; font-weight:500; color:var(--muted); margin-top:.15rem}
   tbody th{font-weight:700; color:var(--ink-2)}
   tbody tr + tr th, tbody tr + tr td{border-top:1px solid var(--line)}
   td{color:var(--muted)}
   td strong{color:var(--ink)}
-  .plus{color:var(--good); font-weight:800}
-  .minus{color:var(--accent-ink); font-weight:800}
+  .plus{color:var(--good); font-weight:800; white-space:nowrap}
+  .minus{color:var(--accent-ink); font-weight:800; white-space:nowrap}
   col.c1{width:34%} col.c2{width:22%} col.c3{width:22%} col.c4{width:22%}
 
   /* ---------- mistakes ---------- */
@@ -317,7 +317,9 @@
     .steps{grid-template-columns:1fr}
     .mistakes{grid-template-columns:1fr}
     .header-row{align-items:flex-start; flex-direction:column}
-    th,td{padding:.8rem .75rem; font-size:.88rem}
+    th,td{padding:.75rem .6rem; font-size:.85rem}
+    thead th{font-size:.9rem}
+    col.c1{width:40%} col.c2{width:20%} col.c3{width:16%} col.c4{width:24%}
     caption{padding:1rem .9rem .3rem}
     .short-answer{padding:1.15rem 1.2rem}
   }
@@ -419,30 +421,30 @@
           <colgroup><col class="c1" /><col class="c2" /><col class="c3" /><col class="c4" /></colgroup>
           <thead>
             <tr>
-              <th scope="col">What happened</th>
+              <th scope="col">Entry</th>
               <th scope="col">Worked<span class="sub">raw hours</span></th>
-              <th scope="col">Earned / taken</th>
+              <th scope="col">+/&minus;</th>
               <th scope="col">Balance<span class="sub">owed to you</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Stayed late Tuesday, plain time</th>
-              <td>2 hours &times; 1x</td>
-              <td><span class="plus">+2 hours</span></td>
-              <td><strong>2 hours</strong></td>
+              <td>2h &times; 1x</td>
+              <td><span class="plus">+2h</span></td>
+              <td><strong>2h</strong></td>
             </tr>
             <tr>
               <th scope="row">Worked Saturday, time-and-a-half</th>
-              <td>4 hours &times; 1.5x</td>
-              <td><span class="plus">+6 hours</span></td>
-              <td><strong>8 hours</strong></td>
+              <td>4h &times; 1.5x</td>
+              <td><span class="plus">+6h</span></td>
+              <td><strong>8h</strong></td>
             </tr>
             <tr>
               <th scope="row">Took Friday afternoon off</th>
               <td>—</td>
-              <td><span class="minus">&minus;4 hours</span></td>
-              <td><strong>4 hours</strong></td>
+              <td><span class="minus">&minus;4h</span></td>
+              <td><strong>4h</strong></td>
             </tr>
           </tbody>
         </table>
