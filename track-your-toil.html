@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Earn TOIL at work? How UK TOIL rates work (plain time, time-and-a-half, double time), expiry rules to watch, and how to keep your own ledger so you always know what you're owed." />
+<link rel="canonical" href="https://retr0soft.github.io/leavelog/track-your-toil" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How to Track Your TOIL Yourself (UK) — Rates, Expiry and Keeping Your Own Record" />
+<meta property="og:description" content="How UK TOIL rates work, the expiry rules to watch, and how to keep your own ledger so you always know what you're owed." />
+<meta property="og:url" content="https://retr0soft.github.io/leavelog/track-your-toil" />
+<meta property="og:image" content="https://retr0soft.github.io/leavelog/assets/feature-graphic.png" />
+<link rel="icon" type="image/png" href="assets/leavelog-icon.png" />
+<title>How to Track Your TOIL Yourself (UK) — Rates, Expiry and Keeping Your Own Record | LeaveLog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f4ec;
+    --bg-soft:#efe9da;
+    --surface:#fffdf7;
+    --surface-2:#f2f6f3;
+    --ink:#14201f;
+    --ink-2:#33423f;
+    --muted:#5f6f6a;
+    --line:#ddd5c0;
+    --line-strong:#c8bb9c;
+    --accent:#0f5e66;
+    --accent-ink:#0a454c;
+    --accent-soft:#dcedec;
+    --cta-bg:#0d3a40;
+    --cta-ink:#f4f1e6;
+    --cta-muted:#bcd6d2;
+    --good:#2b7a3d;
+    --shadow:0 18px 44px rgba(20,60,60,.13), 0 3px 10px rgba(20,60,60,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10181a;
+      --bg-soft:#162124;
+      --surface:#182527;
+      --surface-2:#1d2e30;
+      --ink:#eef3ec;
+      --ink-2:#d5dfd8;
+      --muted:#a9bab2;
+      --line:#2c3f42;
+      --line-strong:#42585c;
+      --accent:#4fb3bc;
+      --accent-ink:#8fd3da;
+      --accent-soft:#17363b;
+      --cta-bg:#8fd3da;
+      --cta-ink:#0d2b30;
+      --cta-muted:#27545b;
+      --good:#7fce8f;
+      --shadow:0 18px 44px rgba(0,0,0,.45), 0 3px 10px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important; animation:none !important}
+  }
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -120px, var(--accent-soft), transparent 65%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent); color:#fff}
+  a{color:var(--accent-ink); text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:6px}
+  .skip{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0}
+  .skip:focus{position:fixed; top:0; left:0; width:auto; height:auto; margin:0; padding:.7rem 1.1rem; overflow:visible; clip-path:none; white-space:normal; background:var(--ink); color:var(--bg); z-index:50; border-radius:0 0 10px 0; font-weight:700}
+  .wrap{max-width:980px; margin:0 auto; padding:0 1.35rem}
+
+  /* ---------- header ---------- */
+  header.site{padding:1.6rem 0 .4rem}
+  .header-row{display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:.8rem; text-decoration:none; color:var(--ink); min-height:44px}
+  .brand-mark{
+    width:46px;height:46px;border-radius:13px;flex:none;
+    display:block;object-fit:cover;
+    border:1px solid var(--line-strong);
+    box-shadow:0 8px 18px rgba(20,60,60,.18);
+  }
+  .brand-name{font-weight:800; font-size:1.28rem; letter-spacing:-.02em; line-height:1.1}
+  .brand-sub{font-size:.82rem; color:var(--muted); font-weight:500; line-height:1.25}
+  .pills{display:flex; gap:.45rem; flex-wrap:wrap; list-style:none; margin:0; padding:0}
+  .pills li{
+    font-size:.8rem; font-weight:700; padding:.34rem .75rem; border-radius:999px;
+    border:1.5px solid var(--line-strong); color:var(--ink-2); background:var(--surface);
+    display:inline-flex; align-items:center; gap:.4rem;
+  }
+  .pills li::before{content:""; width:7px;height:7px;border-radius:50%;background:var(--good)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:2.6rem 0 1.2rem}
+  .kicker{font-size:.82rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 1rem}
+  h1{
+    font-size:clamp(2.5rem, 6.4vw, 4.3rem);
+    line-height:1.04; letter-spacing:-.03em; font-weight:800;
+    margin:0 0 1.2rem; max-width:15ch; text-wrap:balance;
+  }
+  h1 .hl{color:var(--accent-ink); position:relative; white-space:nowrap}
+  .lede{
+    font-family:"Newsreader", Georgia, serif; font-style:italic; font-weight:500;
+    font-size:clamp(1.35rem, 3.2vw, 1.75rem); line-height:1.35;
+    color:var(--ink-2); margin:0 0 2rem; max-width:36ch; text-wrap:balance;
+  }
+  .short-answer{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:6px solid var(--accent);
+    border-radius:0 var(--radius) var(--radius) 0;
+    padding:1.35rem 1.5rem;
+    box-shadow:var(--shadow);
+    max-width:760px;
+  }
+  .short-answer .label{font-size:.78rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 .45rem}
+  .short-answer p{margin:0; color:var(--ink-2)}
+  .short-answer p + p{margin-top:.7rem}
+  .short-answer strong{color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section{padding:2.4rem 0 .6rem}
+  h2{font-size:clamp(1.7rem, 4vw, 2.3rem); letter-spacing:-.025em; line-height:1.12; margin:0 0 .9rem; font-weight:800; text-wrap:balance}
+  h3{font-size:1.12rem; letter-spacing:-.01em; margin:0 0 .4rem; font-weight:700}
+  .section-lede{color:var(--ink-2); max-width:68ch; margin:0 0 1.4rem}
+  .section-lede strong{color:var(--ink)}
+  p{max-width:68ch}
+
+  /* ---------- rate cards ---------- */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.4rem}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.4rem 1.35rem; display:flex; flex-direction:column; gap:.55rem;
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px); border-color:var(--line-strong)}
+  .card .rate{
+    font-family:"Newsreader",Georgia,serif; font-style:italic; font-weight:500;
+    font-size:2.4rem; line-height:1; color:var(--accent-ink); margin-bottom:.2rem;
+  }
+  .card p{margin:0; font-size:.95rem; color:var(--muted)}
+  .card p strong{color:var(--ink-2)}
+  .card .tag{
+    align-self:flex-start; margin-top:auto; padding-top:.6rem;
+    font-size:.74rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink);
+  }
+  .note{
+    display:flex; gap:.85rem; background:var(--surface-2);
+    border:1px dashed var(--line-strong); border-radius:var(--radius);
+    padding:1.1rem 1.25rem; margin:1.3rem 0 0; max-width:760px;
+  }
+  .note svg{flex:none; margin-top:.2rem}
+  .note p{margin:0; font-size:.96rem; color:var(--ink-2)}
+
+  /* ---------- ledger steps ---------- */
+  .steps{display:grid; grid-template-columns:repeat(5,1fr); gap:.8rem; margin-top:1.4rem; padding:0; list-style:none}
+  .step{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.15rem 1.1rem;
+  }
+  .step .num{
+    font-family:"Newsreader",Georgia,serif; font-style:italic; font-size:1.5rem;
+    color:var(--accent-ink); line-height:1; display:block; margin-bottom:.55rem;
+  }
+  .step p{margin:0; font-size:.92rem; color:var(--muted)}
+  .step p strong{color:var(--ink); display:block; margin-bottom:.2rem}
+
+  /* ---------- worked example table ---------- */
+  .table-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:calc(var(--radius) + 6px);
+    overflow:hidden; margin-top:1.4rem; box-shadow:var(--shadow);
+  }
+  table{width:100%; border-collapse:collapse; table-layout:fixed; font-size:.96rem}
+  caption{text-align:left; padding:1.15rem 1.4rem .4rem; font-weight:700; color:var(--ink-2)}
+  th,td{padding:.95rem 1.15rem; text-align:left; vertical-align:top; overflow-wrap:break-word}
+  thead th{font-size:1.02rem; letter-spacing:-.01em; border-bottom:2px solid var(--line)}
+  thead th .sub{display:block; font-size:.8rem; font-weight:500; color:var(--muted); margin-top:.15rem}
+  tbody th{font-weight:700; color:var(--ink-2)}
+  tbody tr + tr th, tbody tr + tr td{border-top:1px solid var(--line)}
+  td{color:var(--muted)}
+  td strong{color:var(--ink)}
+  .plus{color:var(--good); font-weight:800}
+  .minus{color:var(--accent-ink); font-weight:800}
+  col.c1{width:34%} col.c2{width:22%} col.c3{width:22%} col.c4{width:22%}
+
+  /* ---------- mistakes ---------- */
+  .mistakes{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.4rem}
+  .mistake{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.25rem 1.3rem;
+  }
+  .mistake p{margin:0; font-size:.95rem; color:var(--muted)}
+  .mistake p strong{color:var(--ink)}
+
+  /* ---------- app + phone ---------- */
+  .native-grid{display:grid; grid-template-columns:1fr 340px; gap:3rem; align-items:start; margin-top:.6rem}
+  .disclosure{
+    display:flex; gap:.85rem; background:var(--surface-2);
+    border:1px dashed var(--line-strong); border-radius:var(--radius);
+    padding:1.1rem 1.25rem; margin:1.3rem 0;
+  }
+  .disclosure svg{flex:none; margin-top:.2rem}
+  .disclosure p{margin:0; font-size:.96rem; color:var(--ink-2)}
+  .ticks{list-style:none; margin:1.2rem 0 0; padding:0; display:grid; gap:.65rem}
+  .ticks li{display:flex; gap:.7rem; align-items:flex-start; color:var(--ink-2)}
+  .ticks li svg{flex:none; margin-top:.32rem}
+  .ticks strong{color:var(--ink)}
+  .phone-col{position:sticky; top:1.4rem; margin:0}
+  .phone{
+    width:min(320px,100%); margin:0 auto;
+    background:#10181a; border-radius:44px; padding:11px;
+    box-shadow:var(--shadow), inset 0 0 0 2px #2c3f42;
+  }
+  .phone-screen{border-radius:34px; overflow:hidden; line-height:0}
+  .phone-screen img{width:100%; height:auto; display:block}
+  .phone-caption{
+    text-align:center; font-size:.85rem; color:var(--muted);
+    margin:.8rem auto 0; max-width:34ch; line-height:1.5;
+  }
+
+  /* ---------- which ---------- */
+  .which{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.4rem}
+  .which .panel{border-radius:calc(var(--radius) + 6px); padding:1.6rem 1.6rem 1.4rem; border:1px solid var(--line)}
+  .panel-web{background:var(--surface)}
+  .panel-app{background:var(--accent-soft); border-color:var(--line-strong)}
+  .panel .p-label{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .6rem}
+  .panel-web .p-label{color:var(--muted)}
+  .panel-app .p-label{color:var(--accent-ink)}
+  .panel h3{font-size:1.35rem;letter-spacing:-.02em;margin-bottom:.55rem}
+  .panel p{margin:0;color:var(--ink-2);font-size:.98rem}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    margin-top:2.6rem; background:var(--cta-bg); color:var(--cta-ink);
+    border-radius:26px; padding:2.6rem 2.4rem;
+    display:grid; grid-template-columns:1.35fr auto; gap:2rem; align-items:center;
+  }
+  .cta h2{color:var(--cta-ink); margin-bottom:.6rem}
+  .cta p{color:var(--cta-muted); margin:0; max-width:52ch}
+  .cta .cta-note{font-size:.86rem; margin-top:.9rem}
+  .play-btn{
+    display:inline-flex; align-items:center; gap:.85rem;
+    background:#0f5e66; color:#fff; text-decoration:none;
+    font-weight:800; font-size:1.05rem; letter-spacing:-.01em;
+    padding:1rem 1.5rem; border-radius:16px; min-height:60px;
+    box-shadow:0 12px 26px rgba(15,94,102,.4);
+    transition:transform .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){
+    .play-btn{background:#10181a; color:#f4f1e6; box-shadow:0 12px 26px rgba(0,0,0,.35)}
+  }
+  .play-btn:hover{transform:translateY(-2px); text-decoration:none}
+  .play-btn small{display:block; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; opacity:.85}
+
+  /* ---------- FAQ ---------- */
+  .faq{margin-top:1.3rem; display:grid; gap:.7rem}
+  details{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:0 1.35rem;
+  }
+  details[open]{border-color:var(--line-strong)}
+  summary{
+    cursor:pointer; font-weight:700; font-size:1.02rem; letter-spacing:-.01em;
+    padding:1.05rem 2rem 1.05rem 0; position:relative; list-style:none; min-height:44px;
+    display:flex; align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+"; position:absolute; right:.15rem; top:50%; transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%; background:var(--accent-soft); color:var(--accent-ink);
+    display:grid; place-items:center; font-size:1.25rem; font-weight:600; line-height:1;
+  }
+  details[open] summary::after{content:"–"}
+  details .answer{padding:0 0 1.2rem; color:var(--ink-2); max-width:68ch}
+  details .answer p{margin:0}
+  details .answer p + p{margin-top:.65rem}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:3.2rem; border-top:1px solid var(--line); padding:1.8rem 0 2.6rem}
+  .footer-row{display:flex; justify-content:space-between; gap:2rem; flex-wrap:wrap; align-items:flex-start}
+  .footer-row > div{flex:1 1 300px}
+  footer p{font-size:.88rem; color:var(--muted); margin:0; max-width:62ch}
+  footer p + p{margin-top:.5rem}
+  .footer-brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--ink)}
+  .footer-brand .brand-mark{width:32px;height:32px;border-radius:9px}
+  .footer-links{list-style:none; margin:.8rem 0 0; padding:0; display:flex; gap:1.2rem; flex-wrap:wrap; font-size:.88rem; font-weight:600}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .native-grid{grid-template-columns:1fr; gap:2rem}
+    .phone-col{position:static}
+    .cards{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .which{grid-template-columns:1fr}
+    .cta{grid-template-columns:1fr; padding:2rem 1.6rem}
+    .play-btn{justify-content:center; width:100%}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 1.1rem}
+    .hero{padding-top:1.9rem}
+    .cards{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .mistakes{grid-template-columns:1fr}
+    .header-row{align-items:flex-start; flex-direction:column}
+    th,td{padding:.8rem .75rem; font-size:.88rem}
+    caption{padding:1rem .9rem .3rem}
+    .short-answer{padding:1.15rem 1.2rem}
+  }
+  @media print{
+    .play-btn{display:none}
+    body{background:#fff}
+    .card,.step,.table-card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+
+<div class="wrap">
+  <header class="site">
+    <div class="header-row">
+      <a class="brand" href="https://retr0soft.github.io/leavelog/" aria-label="LeaveLog — home">
+        <img class="brand-mark" src="assets/leavelog-icon.png" width="512" height="512" alt="" />
+        <span>
+          <span class="brand-name">LeaveLog</span><br />
+          <span class="brand-sub">annual leave, TOIL &amp; sick days</span>
+        </span>
+      </a>
+      <ul class="pills" aria-label="App highlights">
+        <li>No account</li>
+        <li>On your phone</li>
+        <li>UK bank holidays</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <p class="kicker">Guide · UK workers · Time off in lieu</p>
+      <h1>How to track your <span class="hl">TOIL</span> yourself</h1>
+      <p class="lede">Your banked hours shouldn&rsquo;t live in someone else&rsquo;s spreadsheet.</p>
+
+      <div class="short-answer">
+        <p class="label">Short answer</p>
+        <p><strong>Keep your own dated ledger.</strong> Every time you earn or take TOIL, write down the date, the hours worked, the rate (1x, 1.5x or 2x), the hours earned, and your running balance.</p>
+        <p>It takes two minutes a week — and it means you can always answer the question that matters: <strong>&ldquo;how much time off have I actually got banked?&rdquo;</strong></p>
+      </div>
+    </div>
+
+    <section aria-labelledby="rates-heading">
+      <h2 id="rates-heading">First, know your rates</h2>
+      <p class="section-lede">If you work for a council, the NHS, or anywhere that runs on overtime and goodwill, you probably earn TOIL — time off in lieu — instead of being paid for extra hours. And TOIL isn&rsquo;t always hour-for-hour. Common UK arrangements include:</p>
+      <div class="cards">
+        <article class="card">
+          <span class="rate" aria-hidden="true">1x</span>
+          <h3>Plain time</h3>
+          <p><strong>An hour worked earns an hour off.</strong> Typical for weekday overtime in many salaried roles.</p>
+          <span class="tag">4 hours in, 4 hours off</span>
+        </article>
+        <article class="card">
+          <span class="rate" aria-hidden="true">1.5x</span>
+          <h3>Time-and-a-half</h3>
+          <p><strong>Four hours worked earns six hours off.</strong> Common for evenings and Saturdays.</p>
+          <span class="tag">4 hours in, 6 hours off</span>
+        </article>
+        <article class="card">
+          <span class="rate" aria-hidden="true">2x</span>
+          <h3>Double time</h3>
+          <p><strong>Four hours worked earns eight hours off.</strong> Common for Sundays and bank holidays.</p>
+          <span class="tag">4 hours in, 8 hours off</span>
+        </article>
+      </div>
+      <div class="note">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="7.8" r="1.3" fill="currentColor"/>
+        </svg>
+        <p>Check your contract, staff handbook or local agreement for which rate applies when. If you&rsquo;re a union member, your rep will know. <strong>The rate matters more than anything else in your record</strong> — getting it wrong quietly costs you hours.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="expiry-heading">
+      <h2 id="expiry-heading">Watch the expiry rules</h2>
+      <p class="section-lede">Many employers put a use-by date on TOIL: <strong>take it within 3 months, or within the same leave year, or lose it.</strong> Some cap how much you can bank at once.</p>
+      <p class="section-lede">Whatever your rules are, your record needs to show <em>when</em> each chunk was earned, not just the total — otherwise you can&rsquo;t tell what&rsquo;s about to expire. Banked TOIL you never take is unpaid overtime, so check your balance monthly and book time before it lapses.</p>
+    </section>
+
+    <section aria-labelledby="ledger-heading">
+      <h2 id="ledger-heading">Keep a simple ledger</h2>
+      <p class="section-lede">Every time you earn or take TOIL, write down five things:</p>
+      <ol class="steps">
+        <li class="step"><span class="num" aria-hidden="true">01</span><p><strong>Date</strong>When you worked the extra hours, or took the time off.</p></li>
+        <li class="step"><span class="num" aria-hidden="true">02</span><p><strong>Hours worked</strong>The raw extra time, before any rate is applied.</p></li>
+        <li class="step"><span class="num" aria-hidden="true">03</span><p><strong>Rate</strong>1x, 1.5x or 2x — whichever your agreement says.</p></li>
+        <li class="step"><span class="num" aria-hidden="true">04</span><p><strong>Hours earned</strong>Hours worked &times; rate, or hours taken as a minus.</p></li>
+        <li class="step"><span class="num" aria-hidden="true">05</span><p><strong>Running balance</strong>What you&rsquo;re owed after this entry.</p></li>
+      </ol>
+      <p class="section-lede" style="margin-top:1.4rem">A notebook works. A spreadsheet works. The important part is that it&rsquo;s <em>yours</em>, it&rsquo;s dated, and the balance is always visible. If there&rsquo;s ever a disagreement about what you&rsquo;re owed, a dated ledger beats memory every time.</p>
+
+      <div class="table-card">
+        <table>
+          <caption>A quick worked example</caption>
+          <colgroup><col class="c1" /><col class="c2" /><col class="c3" /><col class="c4" /></colgroup>
+          <thead>
+            <tr>
+              <th scope="col">What happened</th>
+              <th scope="col">Worked<span class="sub">raw hours</span></th>
+              <th scope="col">Earned / taken</th>
+              <th scope="col">Balance<span class="sub">owed to you</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Stayed late Tuesday, plain time</th>
+              <td>2 hours &times; 1x</td>
+              <td><span class="plus">+2 hours</span></td>
+              <td><strong>2 hours</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Worked Saturday, time-and-a-half</th>
+              <td>4 hours &times; 1.5x</td>
+              <td><span class="plus">+6 hours</span></td>
+              <td><strong>8 hours</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Took Friday afternoon off</th>
+              <td>—</td>
+              <td><span class="minus">&minus;4 hours</span></td>
+              <td><strong>4 hours</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common mistakes</h2>
+      <div class="mistakes">
+        <div class="mistake"><p><strong>Recording only the total.</strong> Without dates and rates, you can&rsquo;t spot expiry or errors.</p></div>
+        <div class="mistake"><p><strong>Forgetting the small bits.</strong> Twenty minutes here and there adds up to days over a year.</p></div>
+        <div class="mistake"><p><strong>Trusting the official system blindly.</strong> Systems get migrated, managers change, spreadsheets get overwritten. Your copy is your insurance.</p></div>
+        <div class="mistake"><p><strong>Letting it expire.</strong> Check your balance monthly and book time before it lapses.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="app-heading">
+      <div class="native-grid">
+        <div>
+          <h2 id="app-heading">An easier way: LeaveLog</h2>
+          <div class="disclosure">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="7.8" r="1.3" fill="currentColor"/>
+            </svg>
+            <p><strong>Full disclosure:</strong> I built LeaveLog because I got tired of doing this in a spreadsheet. What follows is what it does — judge it on that. If a notebook suits you, stick with the notebook; the method above is the important part.</p>
+          </div>
+          <p class="section-lede" style="margin-bottom:0">LeaveLog is an Android app for tracking your own annual leave and TOIL — no employer account, no sign-up, your records stay on your phone.</p>
+          <ul class="ticks">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" stroke="#2b7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>A proper TOIL ledger</strong> — log hours earned at whatever rate applies, log time taken, and the balance is always there, entry by entry.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" stroke="#2b7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>Your whole year in one place</strong> — annual leave, sick days and days in lieu together, with UK bank holidays for England &amp; Wales, Scotland and Northern Ireland.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" stroke="#2b7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>Private by design</strong> — no account to create, and your records stay on your phone. Export a PDF, spreadsheet or CSV report whenever you need one.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="phone-col">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="assets/toil-ledger.png" width="1080" height="2160" alt="LeaveLog Days in Lieu screen showing 2.5 days banked for leave year 2026/27, with a ledger of earned days and time off taken, each entry showing the running balance" />
+            </div>
+          </div>
+          <figcaption class="phone-caption">The TOIL ledger in LeaveLog — every entry dated, every balance visible.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="which-heading">
+      <h2 id="which-heading">Notebook or app?</h2>
+      <div class="which">
+        <div class="panel panel-web">
+          <p class="p-label">Stick with the notebook if…</p>
+          <h3>You earn TOIL now and then</h3>
+          <p>If extra hours are rare and always plain time, a notebook or a simple spreadsheet does the job perfectly well. It costs nothing, and the five-column method above is all you need.</p>
+        </div>
+        <div class="panel panel-app">
+          <p class="p-label">Try LeaveLog if…</p>
+          <h3>TOIL is part of your month</h3>
+          <p>If you regularly work evenings, weekends or bank holidays at different rates — and you&rsquo;d rather have the maths, the expiry dates and the balance done for you — an app earns its place on your home screen.</p>
+        </div>
+      </div>
+
+      <div class="cta">
+        <div>
+          <h2>LeaveLog is free on Google Play</h2>
+          <p>Annual leave, TOIL and sick days in one place — no sign-up, and your records stay on your phone.</p>
+          <p class="cta-note">Android · Free with a small banner · One-off purchase removes it</p>
+        </div>
+        <a class="play-btn" href="https://play.google.com/store/apps/details?id=io.github.retr0soft.leavelog" target="_blank" rel="noopener">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 3.8v16.4c0 .8.9 1.3 1.6.9l8.2-7.4c.5-.4.5-1.1 0-1.5L6.6 2.9C5.9 2.5 5 3 5 3.8Z" fill="currentColor"/>
+            <path d="m15.6 10.2 3.5-2c.8-.5.8-1.6 0-2.1L6.6 2.9l9 7.3Z" fill="currentColor" opacity=".55"/>
+            <path d="m15.6 13.8-9 7.3 12.5-3.2c.8-.5.8-1.6 0-2.1l-3.5-2Z" fill="currentColor" opacity=".35"/>
+          </svg>
+          <span><small>Get it on</small>Google Play</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Common questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What does TOIL actually mean?</summary>
+          <div class="answer">
+            <p>TOIL stands for &ldquo;time off in lieu&rdquo;. Instead of being paid overtime for extra hours, you bank the time and take it as time off later — sometimes hour-for-hour, sometimes at an enhanced rate like time-and-a-half or double time.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do I know which rate applies to me?</summary>
+          <div class="answer">
+            <p>Check your contract, staff handbook or local agreement — that&rsquo;s where the rates and the hours they apply to are set out. If you&rsquo;re a union member, your rep will know the local arrangements too.</p>
+            <p>Don&rsquo;t guess: recording Saturday hours at plain time when your agreement says time-and-a-half quietly costs you hours every single time.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What if my employer&rsquo;s record disagrees with mine?</summary>
+          <div class="answer">
+            <p>That&rsquo;s exactly why you keep your own. A dated ledger — when you worked, how long, at what rate — is much stronger than memory when you query a balance. Take it to your manager first, and to your union rep if it doesn&rsquo;t get sorted.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Does LeaveLog replace my employer&rsquo;s system?</summary>
+          <div class="answer">
+            <p>No. LeaveLog is your own personal record, not an official HR document, and it isn&rsquo;t affiliated with any employer. You still book leave and TOIL through whatever system work uses — LeaveLog is the copy that&rsquo;s yours, so you always know what you&rsquo;re owed.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Where does my data go?</summary>
+          <div class="answer">
+            <p>Nowhere. There&rsquo;s no account and no sign-up, and your records stay on your phone. You can export a report (PDF, spreadsheet or CSV) or save a backup file whenever you want a copy elsewhere.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <div>
+        <p class="footer-brand">
+          <img class="brand-mark" src="assets/leavelog-icon.png" width="512" height="512" alt="" />
+          LeaveLog
+        </p>
+        <p style="margin-top:.6rem">Annual leave, TOIL and sick days — tracked on your phone, with no sign-up.</p>
+        <ul class="footer-links">
+          <li><a href="https://retr0soft.github.io/leavelog/">LeaveLog home</a></li>
+          <li><a href="https://retr0soft.github.io/leavelog/privacy-policy">Privacy policy</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=io.github.retr0soft.leavelog">Google Play</a></li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>Your own record.</strong> LeaveLog is an independent personal record, not an official HR document, and is not affiliated with any employer. Always check your contract or local agreement for the TOIL rates and expiry rules that apply to you.</p>
+        <p>Written by the app&rsquo;s developer — the disclosure above stands. If a notebook does everything you need, keep using it.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
